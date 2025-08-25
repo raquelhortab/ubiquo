@@ -84,7 +84,6 @@ module Ubiquo
       end
 
       module EngineUrlHelper
-
         def self.included(base)
           base.class_eval do
             include Ubiquo::Engine.routes.url_helpers
@@ -92,12 +91,14 @@ module Ubiquo
             include Rails.application.routes.url_helpers
             cattr_accessor :route_testing_engine
 
-            def process_with_use_route(action, parameters = nil, session = nil, flash = nil, method = "GET")
+            # Preserve the original method
+            alias_method :process_without_use_route, :process
+
+            # Define the new version
+            def process(action, parameters = nil, session = nil, flash = nil, method = "GET")
               parameters ||= {}
               process_without_use_route(action, parameters.merge(:use_route => route_testing_engine), session, flash, method)
             end
-
-            alias_method_chain :process, :use_route
           end
         end
       end
@@ -138,24 +139,25 @@ end
 
 # Improvement for Mocha's Mock: stub_everything with a default return value other than nil.
 class Mocha::Mock
+  # Define a module that will prepend to the original class
+  module StubDefaultValue
+    def method_missing(symbol, *arguments, &block)
+      value = super(symbol, *arguments, &block)
 
-  def stub_default_value= value
-    @everything_stubbed_default_value = value
-  end
-
-  if !self.instance_methods.include?(:method_missing_with_stub_default_value.to_s)
-
-    def method_missing_with_stub_default_value(symbol, *arguments, &block)
-      value = method_missing_without_stub_default_value(symbol, *arguments, &block)
-      if !@expectations.match_allowing_invocation(symbol, *arguments) && !@expectations.match(symbol, *arguments) && @everything_stubbed
+      if !@expectations.match_allowing_invocation(symbol, *arguments) &&
+        !@expectations.match(symbol, *arguments) &&
+        @everything_stubbed
         @everything_stubbed_default_value
       else
         value
       end
     end
-
-    alias_method_chain :method_missing, :stub_default_value
-
   end
 
+  # Prepend the module to the Mocha::Mock class
+  prepend StubDefaultValue
+
+  def stub_default_value= value
+    @everything_stubbed_default_value = value
+  end
 end

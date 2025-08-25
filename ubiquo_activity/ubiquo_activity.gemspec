@@ -17,15 +17,15 @@ Gem::Specification.new do |s|
   s.executables   = `git ls-files -- bin/*`.split("\n").map{ |f| File.basename(f) }
   s.require_paths = ["lib"]
 
-  s.add_dependency "ubiquo_core", "~> 0.9.0.b1"
-  s.add_dependency 'ubiquo_authentication', "~> 0.9.0.b1"
+  s.add_dependency "ubiquo_core", "~> 0.10.0"
+  s.add_dependency 'ubiquo_authentication', "~> 0.10.0"
 
   s.add_dependency "paper_trail"
 
   s.add_development_dependency "sqlite3", "~> 1.3.5"
-  s.add_development_dependency "pg", "~> 0.14"
-  s.add_development_dependency "mysql2", "~> 0.3"
+  s.add_development_dependency "pg", "0.18.0"
+  s.add_development_dependency "mysql2", ">= 0.4", "< 0.6"
   s.add_development_dependency "mocha", "~> 0.10.0"
-  s.add_development_dependency "debugger", "~> 1.2.0"
+  # s.add_development_dependency "debugger", "~> 1.2.0"
 
 end

@@ -1,11 +1,21 @@
 # -*- encoding: utf-8 -*-
 
 require 'rails'
-require 'prototype-rails'
+# require 'prototype-rails'
 require 'jquery-rails'
 require 'tinymce-rails'
 require 'nanoboy'
 require 'paperclip'
+
+module InitializerPatch
+  def initializer(name, opts = {}, &blk)
+    unless opts[:after] || opts[:before]
+      opts[:before] = :load_config_initializers
+      opts[:after]  = :load_ubiquo_core_extensions
+    end
+    super(name, opts, &blk) # Call the original method
+  end
+end
 
 module Ubiquo
 
@@ -49,14 +59,7 @@ module Ubiquo
 
           # All our initializers will be run by default before the app initializers
           class << self
-            def initializer_with_default_before(name, opts = {}, &blk)
-              unless opts[:after] or opts[:before]
-                opts[:before] = :load_config_initializers
-                opts[:after]  = :load_ubiquo_core_extensions
-              end
-              initializer_without_default_before(name, opts, &blk)
-            end
-            alias_method_chain :initializer, :default_before
+            prepend InitializerPatch
           end
 
         end

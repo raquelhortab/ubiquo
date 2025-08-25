@@ -17,9 +17,9 @@ Gem::Specification.new do |s|
   s.executables   = `git ls-files -- bin/*`.split("\n").map{ |f| File.basename(f) }
   s.require_paths = ["lib"]
 
-  s.add_runtime_dependency "rails", ["~> 3.2.0"]
-  s.add_runtime_dependency "prototype-rails", ["~> 3.2.0"]
-  s.add_runtime_dependency "jquery-rails", ["~> 2.0.2"]
+  s.add_runtime_dependency "rails", '~> 5.2.0'
+  # s.add_runtime_dependency "prototype-rails", ["~> 3.2.0"]
+  s.add_runtime_dependency "jquery-rails", ["~> 4.4"]
   s.add_runtime_dependency "paperclip", ["~> 3.0"]
   s.add_runtime_dependency "calendar_date_select"
   s.add_runtime_dependency "tinymce-rails"
@@ -27,10 +27,10 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency "nanoboy", ["~> 1.0.0"]
   s.add_runtime_dependency "lockfile", ["~> 2.1.0"]
 
-  s.add_development_dependency "mocha", "~> 0.10"
+  s.add_development_dependency "mocha", "~> 1.12"
   s.add_development_dependency "sqlite3", "~> 1.3"
-  s.add_development_dependency "pg", "~> 0.14"
-  s.add_development_dependency "mysql2", "~> 0.3"
-  s.add_development_dependency "debugger", "~> 1.2.0"
+  s.add_development_dependency "pg", "1.5.9"
+  s.add_development_dependency "mysql2", '~> 0.5.0'
+  # s.add_development_dependency "debugger", "~> 1.2.0"
 
 end

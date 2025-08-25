@@ -35,4 +35,6 @@ Dummy::Application.configure do
 
   # Enable the assets pipeline
   config.assets.enabled = true
+
+  config.eager_load = false
 end

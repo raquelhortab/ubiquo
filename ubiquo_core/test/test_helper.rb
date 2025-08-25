@@ -4,6 +4,7 @@
 ENV["RAILS_ENV"] = "test"
 
 require File.expand_path("../dummy/config/application.rb",  __FILE__)
+require 'mocha'
 require 'ubiquo/test/dummy_app'
 require 'ubiquo/test/test_helper'
 
@@ -12,7 +13,6 @@ ActiveRecord::Migrator.migrate File.expand_path("../../install/db/migrate/", __F
 
 require File.dirname(__FILE__) + '/relation_helper'
 require 'rake' # For cron job testing
-
 
 class ActiveSupport::TestCase
   def enable_settings_override

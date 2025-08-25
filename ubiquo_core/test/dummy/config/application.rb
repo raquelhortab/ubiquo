@@ -13,8 +13,11 @@ module Dummy
     # Configure sensitive parameters which will be filtered from the log file.
     config.filter_parameters += [:password]
 
-    # Default in Rails 3.2.3, so it should be supported
-    config.active_record.whitelist_attributes = true
+    # Default in Rails 3.2.3, so it should be supported # EDIT: not anymore
+    # config.active_record.whitelist_attributes = true
+
+    # needed for newer versions
+    config.eager_load = true
 
     # Remove any previous initializer and other files that can have been placed
     # in other ubiquo gems testing

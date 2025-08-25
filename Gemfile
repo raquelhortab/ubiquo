@@ -1,3 +1,4 @@
+ruby '2.0.0'
 source "http://rubygems.org"
 
 #gemspec :path => 'installer'
@@ -12,13 +13,13 @@ group :development, :test do
   end
 
   gem "sqlite3", "~> 1.3"
-  gem "pg", "= 0.14"
-  gem "mysql2", "~> 0.3"
+  gem "pg", "= 0.18.0"
+  gem "mysql2", ">= 0.4", "< 0.6"
   gem "mocha", "~> 0.10"
 
-  gem 'calendar_date_select', :git => 'git://github.com/gnuine/calendar_date_select'
-  gem 'memcache'
+  gem 'calendar_date_select', :git => 'https://github.com/bfcapell/calendar_date_select'
+  # gem 'memcache'
   gem 'paper_trail'
   gem 'routing-filter'
-  gem 'debugger'
+  # gem 'debugger'
 end
